@@ -13,7 +13,7 @@
 set -uo pipefail
 
 FORK_REPO="sausrau82hj/slsteam-moon"
-RELEASE_TAG="${RELEASE_TAG:-v3.1.1-lumen}"
+RELEASE_TAG="${RELEASE_TAG:-v3.1.2-lumen}"
 ASSET="slsteam-moon-linux-${RELEASE_TAG#v}.zip"
 ASSET_URL="https://github.com/${FORK_REPO}/releases/download/${RELEASE_TAG}/${ASSET}"
 UPSTREAM_INSTALLER="https://raw.githubusercontent.com/swwayps/luatools-moon/main/install.sh"

@@ -6,8 +6,9 @@
 #   ... | bash -s -- /path/to/game.exe      # also checks that exe for SteamStub
 set -uo pipefail
 
-PATCHED_SHA="eecb4a35ecd02f0e55c09f21d4905d41276e2aeceba46351f738b56935472c24"
 STOCK_SHA="2d91eaf8180afa88a69565923189efd8cdd6f9e3d106a4adcd85b0902a87e6d8"
+SHA_311="eecb4a35ecd02f0e55c09f21d4905d41276e2aeceba46351f738b56935472c24"
+SHA_312="54947f939b2640032a9e0577d5dadde49770bb03fbc422518e4f870b89158a57"
 SLS_DIR="$HOME/.local/share/SLSsteam"
 SO="$SLS_DIR/SLSsteam.so"
 
@@ -25,9 +26,10 @@ if [ -f "$SO" ]; then
     echo "size   : $sz"
     echo "sha256 : $sh"
     case "$sh" in
-        "$PATCHED_SHA") echo "verdict: PATCHED build (appid-0 ticket source)" ;;
-        "$STOCK_SHA")   echo "verdict: STOCK upstream build -- the patch is NOT installed" ;;
-        *)              echo "verdict: unknown build (neither patched nor stock)" ;;
+        "$SHA_312")   echo "verdict: PATCHED build v3.1.2 (multi-source ticket derivation)" ;;
+        "$SHA_311")   echo "verdict: PATCHED build v3.1.1 (appid-0 only; upgrade recommended)" ;;
+        "$STOCK_SHA") echo "verdict: STOCK upstream build -- the patch is NOT installed" ;;
+        *)            echo "verdict: unknown build (neither patched nor stock)" ;;
     esac
     echo "date   : $(stat -c %y "$SO")"
 else
